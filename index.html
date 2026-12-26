@@ -1015,27 +1015,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .profile-link {
       position: relative;
       display: block;
+      transition: transform .4s ease;
+    }
+
+    .profile-link:hover {
+      transform: scale(1.07) rotate(-1deg);
+    }
+
+    .profile-link:hover #profile-image-container {
+      transform: none;
     }
 
     .profile-live {
+      --size: max(18px, 22%);
       position: absolute;
       top: 0;
-      left: 72%;
-      margin-top: 72%;
-      width: 26%;
+      left: calc(87.3% - var(--size) / 2);
+      margin-top: calc(87.3% - var(--size) / 2);
+      width: var(--size);
       aspect-ratio: 1;
       box-sizing: border-box;
-      border: 3px solid #12051f;
+      border: 3px solid #130820;
       border-radius: 50%;
-      background: #7d8290;
-      z-index: 3;
-      pointer-events: none;
-      transition: background .3s, box-shadow .3s;
+      background-color: #808080;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .6);
+      z-index: 5;
+      transition: background-color .3s, box-shadow .3s;
     }
 
     .profile-live.on {
-      background: #2ee62e;
-      box-shadow: 0 0 12px rgba(46, 230, 46, .75);
+      background-color: #53fc18;
+      box-shadow: 0 0 16px rgba(83, 252, 24, .7), 0 4px 12px rgba(0, 0, 0, .6);
+    }
+
+    @media (min-height: 1000px) {
+      .profile-live {
+        border-width: 4px;
+      }
     }
 
     @keyframes livePulse {
