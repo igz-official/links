@@ -1663,7 +1663,7 @@ body.a11y-contrast-dark #dust,body.a11y-contrast-light #dust{display:none}
           </div>
         </a>
 
-        <a href="https://youtube.com/@igzyoutube" target="_blank" rel="noopener noreferrer" class="card card-social animated-item" aria-label="YouTube • IGZ">
+        <a href="https://www.youtube.com/@igzyoutube/videos?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="card card-social animated-item" aria-label="YouTube • IGZ">
           <div class="card-inner">
             <div class="card-right">
               <div class="icon-box">
@@ -1678,7 +1678,7 @@ body.a11y-contrast-dark #dust,body.a11y-contrast-light #dust{display:none}
           </div>
         </a>
 
-        <a href="https://youtube.com/@igzspam" target="_blank" rel="noopener noreferrer" class="card card-social animated-item" aria-label="YouTube Clips • IGZ">
+        <a href="https://www.youtube.com/@igzspam/videos?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="card card-social animated-item" aria-label="YouTube Clips • IGZ">
           <div class="card-inner">
             <div class="card-right">
               <div class="icon-box">
@@ -2396,11 +2396,11 @@ const lists={"main":[{"id":"ja-3pIK98RM","title":"לא ציפיתי שרובלו
 let channel='main'
 function render(){
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(channel===b.dataset.channel)))
- more.href='https://www.youtube.com/@'+(channel==='main'?'igzyoutube':'igzspam')+'/videos'
+ more.href='https://www.youtube.com/@'+(channel==='main'?'igzyoutube':'igzspam')+'/videos?sub_confirmation=1'
  more.textContent=channel==='main'?'לכל הסרטונים בערוץ הראשי':'לכל הסרטונים בערוץ הקליפים'
  grid.replaceChildren(...lists[channel].map(({id,title,publishedAt})=>{
  const a=document.createElement('a'),img=document.createElement('img'),b=document.createElement('b'),time=document.createElement('time')
- a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener noreferrer'
+ a.href='https://www.youtube.com/watch?v='+id+'&sub_confirmation=1';a.target='_blank';a.rel='noopener noreferrer'
  img.src=images[id]||'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';img.alt='';img.loading='lazy';img.onerror=()=>img.remove()
  b.dir='auto';b.textContent=title;time.dateTime=publishedAt;time.textContent=new Date(publishedAt).toLocaleDateString('he-IL')
  const thumb=document.createElement('span');thumb.className='thumb';thumb.append(img);a.append(thumb,b,time);return a
